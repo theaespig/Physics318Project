@@ -192,26 +192,22 @@ Our general solution of $w(z,t)$ now looks like:
 
 
 \subsection*{Plotting Solutions}
-We will now look at the plot of our solution in mathematica.
-
-To access the file: %place in link to git hub where I will put the code  
-
-Our first initial condition used is $\phi(z)=z(H-z)$ as this creates a parabola facing downward in quadrant 1 when $H$ is positive. Physically, this would represent a distribution with most of the moisture in the middle of the vertical column and less moisture starting out at either end of the column.  
+We will now look at the plot of our solution in mathematica.\\
+To access the file: \href{https://github.com/theaespig/Physics318Project/blob/main/Case1Clouds.nb}{Case1Clouds}\\
+Our first initial condition used is $\phi(z)=z(H-z)$ as this creates a parabola facing downward in quadrant 1 when $H$ is positive. Physically, this would represent a distribution with most of the moisture in the middle of the vertical column and less moisture starting out at either end of the column. You can see this plotted in figure \ref{firstmoistureprofile}.
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.5\linewidth]{moistureprofilez(H-z).png}
     \caption{Initial Conditions $\phi = z (H - z) $}
-    \label{fig:placeholder}
+    \label{firstmoistureprofile}
 \end{figure}
-
-We can adjust the initial condition as we want in the notebook to find other solutions. For example, this is the solution when the initial condition is a constant. Physically, this means the moisture is uniformly distributed in the column and doesn't depend on height. 
-
+We can adjust the initial condition as we want in the notebook to find other solutions. For example, this is the solution when the initial condition is a constant. Physically, this means the moisture is uniformly distributed in the column and doesn't depend on height. You can see this in figure \ref{image}.
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.5\linewidth]{image.png}
     \caption{Initial Conditions $\phi(z) =5$}
-    \label{fig:placeholder}
+    \label{image}
 \end{figure}
 
 \section*{Case 2}
@@ -255,6 +251,7 @@ This results in the final steady state model:
 
 \subsection*{Plot of Steady-State}
 
+To access the mathematica notebook: \href{https://github.com/theaespig/Physics318Project/blob/main/Case2Clouds.nb}{Case2Clouds2}\\
 Pictured first is the plot of the steady-state model in figure \ref{steadystatecase2} as $t->\infty$.
 \begin{figure}[h!]
     \centering
@@ -310,6 +307,7 @@ where $q_\infty(z)$ is the steady-state and the sum describes
 the transient decay from the initial moisture distribution $\phi(z)$ toward the steady state.
 
 \subsubsection*{Transient + Steady-State Solution Plots}
+To access the mathematica notebook: \href{https://github.com/theaespig/Physics318Project/blob/main/Case2Clouds.nb}{Case2Clouds}\\
 Here we have in figure \ref{fullmoisture}, the transient moisture profile with the steady state.
 
 
@@ -420,6 +418,8 @@ Our initial condition is $\phi(x,z)=\sin\Big(\frac{\pi x}{L}\Big)\, \sin\Big(\fr
 \]
 as our particular solution.
 
+\subsection{Mathematica}
+To access the mathematica notebook: \href{https://github.com/theaespig/Physics318Project/blob/main/2DClouds.nb}{2DClouds}\\
 
 
 
