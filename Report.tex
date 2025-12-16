@@ -1,0 +1,427 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+
+\title{318 Final}
+\author{Thea Spigarelli}
+\date{December 2025}
+
+\begin{document}
+
+\section*{Project Proposal: 1D Moisture Diffusion with a Condensation Sink}
+
+\subsection*{Model}
+We will consider the linear 1D vertical moisture model:
+\[
+\frac{\partial q}{\partial t}
+= K\frac{\partial^2 q}{\partial z^2} - \alpha q,\qquad 0<z<H,\; t>0
+\]
+where $q(z,t)$ is the moisture, $K>0$ is an eddy-diffusivity, and
+$\alpha\ge0$ is a linear condensation rate. This moisture model can be interpreted as a simple cloud (water vapor). In reality, there is a lot more physics at play, including temperature, pressure, and aerosols, that affect cloud formation and movement. For the scope of this class, we will consider this simplified model. 
+
+\subsection*{Goals}
+
+Solve this PDE analytically for several physically relevant boundary and initial
+conditions, and interpret the solution in terms of $K$ and $\alpha$.\\
+To do this, we will find the steady-state solution, transform to homogeneous boundary
+conditions, employ separation of variables, and use the eigenfunction expansion method.
+
+\subsection*{Problems to be solved}
+
+\begin{enumerate}
+    \item Steady State
+    \item Neumann and Dirichlet Boundaries representing the ground and the top of the cloud. 
+    \item Plot different Solutions 
+    
+\end{enumerate}
+
+
+\subsection*{2D Extension}
+
+We will explore the linear 2D moisture model:
+\[
+\frac{\partial q}{\partial t}
+= K(\frac{\partial^2 q}{\partial z^2}+\frac{\partial^2 q}{\partial x^2}) - \alpha q,\qquad 0<z<H, 0<x<L,\; t>0
+\]
+
+
+\subsection*{Resources}
+
+\href{https://computationalthinking.mit.edu/Fall24/climate_science/advection_and_diffusion/}{Advection and Diffusion} \\
+\href{https://www.researchgate.net/profile/Andrew-Gettelman/publication/224017879_Description_of_the_Community_Atmosphere_Model_CAM_40/links/02bfe51001d341758f000000/Description-of-the-Community-Atmosphere-Model-CAM-40.pdf?origin=scientific-contributions}{Community Atmosphere Model}
+
+
+
+\section* {Project}
+
+\section*{Case 1}
+We will consider the linear 1D vertical moisture model:
+
+\begin{align}
+\text{PDE:}\quad
+& \frac{\partial q}{\partial t}
+= K\frac{\partial^2 q}{\partial z^2} - \alpha q,\qquad 
+&& 0<z<H,\;
+&& 0 < t < \infty\\
+\text{Boundary conditions:}\quad 
+& w(0,t) = 0,
+&& 0 < t < \infty, \\
+& w_z(H,t) = 0,
+&& 0 < t < \infty, \\[6pt]
+\text{Initial condition:}\quad 
+& w(z,0) = \phi(z),
+&& 0 \le z \le H.
+\end{align}
+
+where $q(z,t)$ is the moisture, $K>0$ is an eddy-diffusivity, and
+$\alpha\ge0$ is a linear condensation rate. This moisture model can be interpreted as a simple cloud (water vapor). In reality, there is a lot more physics at play, including temperature, pressure, and aerosols, that affect cloud formation and movement. For the scope of this class, we will consider this simplified model. 
+
+\subsection*{Steady-State Solution}
+
+To understand the long-term behavior of the system, we first determine the
+steady-state moisture profile.  A steady-state solution $q_\infty(z)$ satisfies
+\[
+\frac{\partial q}{\partial t} = 0.
+\]
+Substituting into the original equation produces the ordinary differential equation
+\[
+K \frac{d^2 q_\infty}{dz^2} - \alpha q_\infty = 0.
+\]
+
+The general solution is
+\[
+q_\infty(z)
+= C_1 e^{\sqrt{\alpha/K}\,z}
++ C_2 e^{-\sqrt{\alpha/K}\,z}.
+\]
+
+Applying the boundary conditions
+\[
+q_\infty(0)=0, \qquad \frac{dq_\infty}{dz}(H)=0,
+\]
+we find that $C_1=C_2=0$, and therefore
+\[
+q_\infty(z)\equiv 0.
+\]
+Physically, this result indicates that in the absence of any external moisture 
+source, condensation removes all moisture from the column over time. A more accurate model would have an initial boundary condition that is not 0. We will analyze that scenario after this one. 
+
+
+\subsection*{Transforming the PDE to a simpler one}
+
+We can assume that the humidity/moisture content is caused by 2 factors. The term diffusive term $q_{zz}$ scaled by $K$ the eddy-diffusivity, and the amount lost due to condensation, $\alpha q$. \\
+If there was no condensation, then the moisture in the vertical column would damp exponentially to zero following: \[q(z_0,t)=q(z_0,0)e^{-\alpha t}\]
+We can then decompose the PDE with:
+\[q(z,t)=e^{-\alpha t} w(z,t)\]
+where $w(x,t)$ represents the humidity only from diffusion.\\
+
+Substituting this into the PDE, we obtain
+\begin{align}
+\text{PDE:}\quad 
+& w_t = K\, w_{zz}, 
+&& 0 < z < H,\; 0 < t < \infty
+\end{align}
+
+\subsection*{Separation of Variables}
+
+We can now focus on solving this simpler PDE first. 
+
+\[w=Z(z)T(t)\]
+\[\frac{T'}{KT}=\frac{Z''}{Z}=-\lambda^2\]
+
+We assume a negative separation constant because that will lead to bounded, oscillatory solutions.
+
+Solving for $Z$:
+\[Z''+\lambda ^2Z=0\]
+\[Z =A\cos\lambda z + B\sin \lambda z\]
+
+Solving for $T$:
+\[T'+K\lambda^2 T=0\]
+\[T=Ce^{-K\lambda^2t}\]
+
+\subsection*{Applying Conditions}
+
+We will start by evaluating with the following conditions: 
+\begin{align}
+\text{Boundary conditions:}\quad 
+& w(0,t) = 0,
+&& 0 < t < \infty, \\
+& w_z(H,t) = 0,
+&& 0 < t < \infty, \\[6pt]
+\text{Initial condition:}\quad 
+& w(z,0) = \phi(z),
+&& 0 \le z \le H.
+\end{align}
+These boundary conditions are important physically in choosing the model. We chose a mix of Dirichlet and Neumann boundaries to model the physics of this situation. The bottom Dirichlet boundary shows that there is a fixed humidity at the ground and the top Neumann boundary shows that there is no flux at the top of the cloud. This means that the moisture is forced to mix internally in the cloud as the top boundary acts as a type of lid or cap causing the moisture to condense within the vertical column.
+
+\subsection*{Spatial Component}
+Based on these conditions: $A=0$, and $\lambda_n=\frac{2n+1}{2H}\pi$. 
+
+\subsection*{Eigenfunctions}
+The eigenfunctions are: 
+\[
+Z_n(z) = \sin(\lambda_n z), \qquad 
+\lambda_n = \frac{(2n+1)\pi}{2H}, \quad n=0,1,2,\dots
+\]
+
+\[
+T_n(t) = e^{-(K \lambda_n^2 )t}
+\]
+
+
+
+\subsection*{General Solution of Simplified PDE}
+Our general solution of $w(z,t)$ now looks like:
+\[w_n(z,t)=\sum_{n=0}^{\infty}B_n e^{-K\lambda_n^2t}\sin( \lambda_n z)\]
+
+\subsection*{Apply ICs}
+
+Using our initial Conditions:
+
+\[w_n(z,0)=\sum_{n=0}^{\infty}B_n \sin( \lambda_n z)\]
+
+Finding the Fourier coefficient:
+\[B_n=\frac{2}{H}\int_0^H \phi(z) \sin(\lambda_n z)\]
+
+\subsection*{General Solution}
+Multiplying $e^{-\alpha t}$ onto our previous solutions, yields a general solution of:
+Our general solution of $w(z,t)$ now looks like:
+\[q(z,t)=\sum_{n=0}^{\infty}B_n e^{-(K\lambda_n^2+\alpha)t}\sin( \lambda_n z)\]
+
+
+\subsection*{Plotting Solutions}
+We will now look at the plot of our solution in mathematica.
+
+To access the file: %place in link to git hub where I will put the code  
+
+Our first initial condition used is $\phi(z)=z(H-z)$ as this creates a parabola facing downward in quadrant 1 when $H$ is positive. Physically, this would represent a distribution with most of the moisture in the middle of the vertical column and less moisture starting out at either end of the column.  
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{moistureprofilez(H-z).png}
+    \caption{Initial Conditions $\phi = z (H - z) $}
+    \label{fig:placeholder}
+\end{figure}
+
+We can adjust the initial condition as we want in the notebook to find other solutions. For example, this is the solution when the initial condition is a constant. Physically, this means the moisture is uniformly distributed in the column and doesn't depend on height. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{image.png}
+    \caption{Initial Conditions $\phi(z) =5$}
+    \label{fig:placeholder}
+\end{figure}
+
+\section*{Case 2}
+We will consider the linear 1D vertical moisture model with a non-zero Dirichlet boundary condition representing a fixed humidity at our height of $0$. This would represent a moist surface or efficient evaporation replenishing the condensation. 
+
+\begin{align}
+\text{PDE:}\quad
+& \frac{\partial q}{\partial t}
+= K\frac{\partial^2 q}{\partial z^2} - \alpha q,\qquad 
+&& 0<z<H,\;
+&& 0 < t < \infty\\
+\text{Boundary conditions:}\quad 
+& q(0,t) = q_0,
+&& 0 < t < \infty, \\
+& q_z(H,t) = 0,
+&& 0 < t < \infty, \\[6pt]
+\text{Initial condition:}\quad 
+& q(z,0) = \phi(z),
+&& 0 \le z \le H.
+\end{align}
+
+\subsection*{Steady-State Solution}
+
+We find the steady state solution as we did in Case 1, looking at what happens to $q(z,t)$ as $t\rightarrow\infty$. 
+We obtain the ODE:
+\[q_{\infty}''-\frac{\alpha}{K}q_{\infty}'=0\]
+Let $\lambda=\sqrt{\frac{\alpha}{K}}$ to obtain the general solution of: 
+\[q_{\infty}=A\cosh(\lambda z)+B\sinh(\lambda z)\]
+
+Applying boundary conditions: 
+\[q(0)=q_0\]
+\[q_{\infty}=q_0=A\]
+Compute the derivate for the Neumann boundary:
+\[q_{\infty}'=A\lambda\sinh(\lambda z)+B\lambda\cosh(\lambda z)\]
+at $z = H$
+\[A\lambda\sinh(\lambda H)+B\lambda\cosh(\lambda H)=0\]
+so
+\[B= -q_0 \tanh(\lambda H)\]
+This results in the final steady state model:
+\[q_{\infty}(z)=q_0\big[\cosh(\lambda z)-\tanh(\lambda H)\sinh(\lambda z)\big]\]
+
+\subsection*{Plot of Steady-State}
+
+Pictured first is the plot of the steady-state model in figure \ref{steadystatecase2} as $t->\infty$.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{steadystatecase2.png}
+    \caption{Steady State $\alpha=.6, K=.2$}
+    \label{steadystatecase2}
+\end{figure}
+Next, we have the steady-state with variations of $\alpha$ with a constant $K$ in \ref{alphavaried}.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{alphavariedplots.png}
+    \caption{Varying Steady States $K=.2$}
+    \label{alphavaried}
+\end{figure}
+
+\subsection*{Time-Dependent Solution}
+
+We cannot directly separate variables here as in case 1, so we will transform the PDE into a simpler one with the same procedure as before to obtain: 
+\begin{align}
+\text{PDE:}\quad 
+& w_t = K\, w_{zz}, 
+&& 0 < z < H,\; 0 < t < \infty
+\end{align}
+
+This yields the same eigenfunctions and separation of variables as before, as we already accounted for the different boundary conditions in the steady-state solution.
+
+\subsection*{Transient Solution}
+Multiplying $e^{-\alpha t}$ onto our previous solution, the transient solution is then:
+
+\[
+w(z,t) = \sum_{n=0}^{\infty} B_n e^{-(K \lambda_n^2 + \alpha)t} \sin(\lambda_n z),
+\]
+
+with different Fourier coefficients due to the different boundary conditions:
+\[w(z,0) = q(z,0)-q_{\infty}(z)=\phi(z)-q_{\infty}(z)\]
+
+\[
+B_n = \frac{2}{H} \int_0^H \big(\phi(z) - q_\infty(z)\big) \sin(\lambda_n z)\, dz.
+\]
+
+
+\subsection*{Full Solution}
+
+Finally, the full solution of the non-zero Dirichlet case is
+
+\[
+{
+q(z,t) = q_\infty(z) + \sum_{n=0}^{\infty} B_n e^{-(K \lambda_n^2 + \alpha)t} \sin(\lambda_n z)
+}
+\]
+
+where $q_\infty(z)$ is the steady-state and the sum describes
+the transient decay from the initial moisture distribution $\phi(z)$ toward the steady state.
+
+\subsubsection*{Transient + Steady-State Solution Plots}
+Here we have in figure \ref{fullmoisture}, the transient moisture profile with the steady state.
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{TransientMoistureProfile.png}
+    \caption{Full Solution $\alpha=.6, K=.2$}
+    \label{fullmoisture}
+\end{figure}
+
+
+
+
+
+\section*{2D Vertical Moisture Model}
+
+We now consider a simple 2D extension of the vertical moisture model to include horizontal variation:
+
+\[
+\frac{\partial q}{\partial t} = K\left(\frac{\partial^2 q}{\partial x^2} + \frac{\partial^2 q}{\partial z^2}\right) - \alpha q, 
+\quad 0 < x < L, \; 0 < z < H, \; t>0
+\]
+where $q(x,z,t)$ is the moisture content (or humidity), $K>0$ is the eddy diffusivity, and  $\alpha \ge 0$ is a linear condensation rate.
+
+
+\subsection*{Boundary and Initial Conditions}
+We will consider homogeneous Dirichlet boundary conditions:
+
+\[
+q(0,z,t) = q(L,z,t) = 0, \quad q(x,0,t) = q(x,H,t) = 0
+\]
+Physically, this corresponds to moisture being fixed at 0 or vanishing at all edges of the rectangular domain.  
+We will use this as an initial condition:
+
+\[
+q(x,z,0) = \phi(x,z) = \sin\Big(\frac{\pi x}{L}\Big)\, \sin\Big(\frac{\pi z}{H}\Big)
+\]
+This represents a moisture distribution that is highest in the center and zero at the boundaries.
+
+
+\subsection*{Separation of Variables}
+
+We assume a solution of the form: 
+
+
+\[
+q(x,z,t) = X(x) Z(z) T(t)
+\]
+
+
+\subsection*{Separation of Variables}
+
+We assume a solution of the form:
+
+\[
+q(x,z,t) = X(x) Z(z) T(t)
+\]
+Substituting into the PDE and dividing through gives:
+
+\[
+\frac{T'}{T} + \alpha = K \frac{X''}{X} + K \frac{Z''}{Z} = -\lambda_x^2 K - \lambda_z^2 K
+\]
+We assume 2 negative separation coefficients so the solutions don't explode and have periodic behavior.
+
+\subsection*{Solving ODEs}
+We will now solve the spatial ODEs with the Dirichlet conditions:
+
+\[X''+\lambda_x^2X=0\]
+\[Z''+\lambda_z^2Z=0\]
+We will guess solutions of the form:
+\[X=A\cos(\lambda_xx)+B\sin(\lambda_xx) \text{ and } Z=C\cos(\lambda_zz)D\sin(\lambda_zz)\]
+Applying Dirichlet boundary conditions means $A=C=0$, and this yields eigenfunctions of the form:
+
+\[
+X_n(x) = \sin\left(\frac{n \pi x}{L}\right), \quad Z_m(z) = \sin\left(\frac{m \pi z}{H}\right), 
+\quad n,m = 1,2,\dots
+\]
+Now we look at the temporal side of things.
+
+\[T'+\alpha T-TK(\lambda_x^2+\lambda_z^2)=0\]
+This first order ODE has a solution of the form:
+
+\[
+T_{mn}(t) = \exp\Big[-(K(\lambda_x^2 + \lambda_z^2) + \alpha)t\Big].
+\]
+
+\subsection*{General Solution}
+
+\[
+q(x,z,t) = \sum_{m=1}^{\infty} \sum_{n=1}^{\infty} B_{mn} 
+\sin\left(\frac{n \pi x}{L}\right) \sin\left(\frac{m \pi z}{H}\right)
+\exp\Big[-(K(\frac{n^2 \pi^2}{L^2} + \frac{m^2 \pi^2}{H^2}) + \alpha) t\Big]
+\]
+We can find the coefficients $B_{mn}$ using the initial conditions of $\phi(x,z)$ in the Fourier Coefficient Formula:
+
+\[
+B_{mn} = \frac{4}{L H} \int_0^L \int_0^H \phi(x,z) 
+\sin\Big(\frac{n \pi x}{L}\Big) \sin\Big(\frac{m \pi z}{H}\Big) dz\,dx.
+\]
+
+
+\subsection*{Apply Initial Conditions}
+Our initial condition is $\phi(x,z)=\sin\Big(\frac{\pi x}{L}\Big)\, \sin\Big(\frac{\pi z}{H}\Big)$. With our chosen initial condition, only the \(m=n=1\) term is nonzero, giving
+
+\[
+{q(x,z,t) = \sin\Big(\frac{\pi x}{L}\Big) \sin\Big(\frac{\pi z}{H}\Big) 
+\exp\Big[-(K(\pi^2/L^2 + \pi^2/H^2) + \alpha) t\Big]}
+\]
+as our particular solution.
+
+
+
+
+
+\end{document}
